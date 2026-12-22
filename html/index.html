@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - بلدية شرحبيل بن حسنة</title>
+    
+    <!-- الأيقونات والخطوط -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase.js"></script>
+
+    <!-- ربط ملف الـ CSS الخارجي -->
+    <link rel="stylesheet" href="../css/index.css">
+
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="logo-icon">
+            <i class="fa-solid fa-landmark"></i>
+        </div>
+
+        <h1 class="login-title">بلدية شرحبيل بن حسنة</h1>
+        <div class="login-subtitle">نظام الصادر والوارد و الارشيف الالكتروني</div>
+
+        <!-- نموذج تسجيل الدخول -->
+        <form class="login-form" onsubmit="handleLogin(event)">
+            <div class="input-group">
+                <label for="username">اسم المستخدم</label>
+                <div class="input-with-icon">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="username" placeholder="ادخل اسم المستخدم" autocomplete="username" required>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="password">كلمة السر</label>
+                <div class="input-with-icon">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="password" placeholder="ادخل كلمة السر" autocomplete="current-password" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-login">دخول إلى النظام</button>
+            <div id="loginErrorMsg" class="login-error-msg"></div>
+        </form>
+       </div>
+
+    <!-- شاشة الحقوق محفوظة -->
+    <div class="copyright-bar">
+        جميع الحقوق محفوظة © 2026 - بلدية شرحبيل بن حسنة
+    </div>
+
+    <!-- البرمجة والتحقق من المستخدمين والمناطق والربط المباشر مع الصادر والقائمة الرئيسية -->
+    <script src="../js/index.js"></script>
+</body>
+</html>

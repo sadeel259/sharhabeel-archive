@@ -1,0 +1,980 @@
+/* ==========================================================================
+   1. الإعدادات العامة وحماية الأيقونات
+   ========================================================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body, button, input, select, textarea, table, th, td {
+    font-family: 'Cairo', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #eef2f5;
+    padding: 15px 25px;
+    margin: 0;
+    color: #333;
+    min-height: 100vh;
+}
+/*  .hidden-file-input {
+    display: none;
+}
+*/
+
+/* ==========================================================================
+   2. الشريط العلوي وشريط الحساب
+   ========================================================================== */
+.top-header {
+    background-color: #2e4d40;
+    color: #ffffff;
+    padding: 14px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    font-size: 24px;
+    font-weight: 800;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.header-title {
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.header-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn-header-home {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    padding: 8px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    font-size: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-header-home:hover {
+    background-color: #ffffff;
+    color: #4a6b26;
+}
+
+.top-session-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 18px;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 0.9rem;
+}
+
+.session-bar-btns {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.session-mini-btn {
+    height: 35px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-blue       { background-color: #2563eb; }
+.btn-olive      { background-color: #059669; }
+.btn-green-dark { background-color: #15803d; }
+.btn-red        { background-color: #dc2626; }
+
+/* ==========================================================================
+   3. التخطيط الرئيسي، البطاقات، وتطابق المعاينة مع الحقول
+   ========================================================================== */
+.container-fullscreen {
+    width: 100%;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    padding: 25px;
+}
+
+.main-layout {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 25px;
+    align-items: stretch;
+    width: 100%;
+}
+
+@media (max-width: 980px) {
+    .main-layout {
+        flex-direction: column;
+    }
+}
+
+.card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.card-title {
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: #2c3e50;
+    margin-bottom: 15px;
+    text-align: right;
+    border-bottom: 2px solid #059669;
+    padding-bottom: 8px;
+}
+
+.form-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.preview-card {
+    flex: 1.15;
+    display: flex;
+    flex-direction: column;
+}
+
+.preview-box {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    border: 2px dashed #bdc3c7;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #f8f9fa;
+    position: relative;
+    overflow: hidden;
+    padding: 8px;
+}
+
+.preview-placeholder-text {
+    margin: auto;
+    padding: 16px;
+    text-align: center;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.viewer-img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: none;
+    margin: auto;
+}
+
+.viewer-pdf {
+    width: 100%;
+    height: 100%;
+    flex: 1;
+    min-height: 0;
+    border: none;
+    display: none;
+}
+
+/* ==========================================================================
+   4. الحقول، التصنيفات، الإرسال الداخلي، والأزرار
+   ========================================================================== */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+    text-align: right;
+}
+
+.form-group label {
+    font-weight: bold;
+    color: #34495e;
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    font-size: 0.95rem;
+    outline: none;
+    background-color: #fdfdfd;
+}
+
+.form-group input[type="text"],
+.form-group select {
+    height: 45px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: #557a2e;
+    background-color: #ffffff;
+}
+
+.category-input-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.category-input-group select {
+    flex: 1;
+    height: 45px;
+}
+
+.btn-add-cat,
+.btn-delete-cat {
+    height: 45px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.btn-add-cat    { background-color: #16a34a; }
+.btn-delete-cat { background-color: #dc2626; }
+
+.internal-send-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.internal-send-row select {
+    flex: 1;
+    height: 45px;
+}
+
+.btn-internal-send {
+    height: 45px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 6px;
+    background-color: #15803d;
+    color: #ffffff;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.buttons-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 10px;
+}
+
+.buttons-grid .btn {
+    height: 44px;
+    border: none;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+.btn-save-mode     { background-color: #16a34a; }
+.btn-update-mode   { background-color: #ea580c; }
+.btn-scan-exact    { background-color: #0d9488; }
+.btn-preview-exact { background-color: #2563eb; }
+.btn-reset-exact   { background-color: #dc2626; }
+
+/* ==========================================================================
+   5. التقويم والوقت المخصص (AM / PM)
+   ========================================================================== */
+.date-field-wrapper {
+    position: relative;
+}
+
+.rtl-dt-input {
+    direction: rtl;
+    text-align: right;
+    unicode-bidi: isolate;
+}
+
+.custom-dt-popup {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    width: 340px;
+    max-width: 100%;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.22);
+    padding: 12px;
+    z-index: 9998;
+    display: none;
+}
+
+.custom-dt-popup.open {
+    display: block;
+}
+
+.dt-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.dt-title-btn, .dt-nav-btn {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 0.86rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.dt-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+.dt-grid-7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 10px; }
+
+.dt-cell-btn {
+    padding: 7px 4px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #0f172a;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+}
+
+.dt-cell-btn:hover { background: #e2e8f0; }
+.dt-cell-btn.active { background: #16a34a; color: #ffffff; border-color: #16a34a; }
+
+.dt-time-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px solid #e2e8f0;
+    font-size: 0.84rem;
+    font-weight: 700;
+}
+
+.dt-time-inputs { display: flex; align-items: center; gap: 4px; }
+.dt-time-inputs input, .dt-time-inputs select {
+    height: 32px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 0 6px;
+    font-size: 0.84rem;
+    font-weight: 700;
+}
+.dt-time-inputs input { width: 44px; text-align: center; }
+
+.dt-done-btn {
+    height: 32px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 6px;
+    background: #16a34a;
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   6. جدول السجلات وأزرار الإجراءات
+   ========================================================================== */
+.records-section {
+    margin-top: 25px;
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.records-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.records-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #0c0e0a;
+}
+
+.btn-dispatches-log {
+    height: 36px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 6px;
+    background-color: #557a2e;
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    background-color: #ffffff;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid #cbd5e1;
+}
+
+th, td {
+    border: 1px solid #cbd5e1;
+    padding: 10px;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 0.9rem;
+}
+
+thead th {
+    background-color: #059669;
+    color: #ffffff;
+    font-weight: 800;
+}
+
+.th-actions {
+    min-width: 185px;
+}
+
+tbody tr:nth-child(even) { background-color: #f8fafc; }
+tbody tr:hover { background-color: #f1f5f9; }
+
+.row-actions-group {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.row-action-icon-btn {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 6px;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.action-edit-icon   { background-color: #ea580c; }
+.action-send-icon   { background-color: #7c3aed; }
+.action-view-icon   { background-color: #0d9488; }
+.action-print-icon  { background-color: #2563eb; }
+.action-delete-icon { background-color: #dc2626; }
+
+/* ==========================================================================
+   7. أرشيف الأقسام الداخلية والنوافذ المنبثقة ولوحة الإدارة
+   ========================================================================== */
+.dept-portal-panel {
+    display: none;
+    margin: 18px 0;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-top: 4px solid #557a2e;
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.dept-workspace-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.dept-workspace-title-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.dept-workspace-title { margin: 0; color: #4a6b26; }
+
+.dept-unreceived-counter {
+    display: none;
+    background: #fef3c7;
+    color: #b45309;
+    border: 1px solid #fcd34d;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 800;
+}
+
+.dept-search-input {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+
+.dept-archive-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+
+.receipt-badge-done {
+    display: inline-block;
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #86efac;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.78rem;
+}
+
+.receipt-badge-pending {
+    display: inline-block;
+    background: #fef3c7;
+    color: #b45309;
+    border: 1px solid #fcd34d;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.78rem;
+}
+
+.row-unreceived { background-color: #fffbeb; }
+
+.login-gate-backdrop {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #4a6b26 0%, #557a2e 50%, #638c36 100%);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    padding: 16px;
+}
+
+.login-gate-backdrop.open { display: flex; }
+
+.login-box-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 390px;
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 14px 32px rgba(25, 40, 10, 0.28);
+    border-top: 5px solid #557a2e;
+}
+
+.login-box-title { margin: 0 0 6px 0; font-size: 1.15rem; font-weight: 800; color: #1e293b; text-align: center; }
+.login-box-sub { margin: 0 0 18px 0; font-size: 0.84rem; color: #64748b; text-align: center; }
+.login-field { margin-bottom: 14px; }
+.login-field label { display: block; font-weight: 700; font-size: 0.88rem; margin-bottom: 5px; }
+.login-field input { width: 100%; height: 42px; padding: 0 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.9rem; }
+
+.login-submit-btn {
+    width: 100%;
+    height: 44px;
+    border: none;
+    border-radius: 6px;
+    background-color: #557a2e;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.cat-modal-backdrop, .cloud-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.62);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10001;
+    padding: 16px;
+}
+
+.cat-modal-backdrop.open, .cloud-modal-backdrop.open { display: flex; }
+
+.cat-modal-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+    border-top: 4px solid #557a2e;
+}
+
+.dept-login-card { max-width: 400px; border-top-color: #557a2e; }
+.cat-modal-title { margin: 0 0 8px 0; font-size: 1.05rem; font-weight: 800; color: #1e293b; }
+.cat-modal-hint { margin: 0 0 12px 0; font-size: 0.83rem; color: #64748b; }
+
+.cat-modal-input {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    margin-bottom: 14px;
+}
+
+.cat-modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+.cat-btn-confirm, .cat-btn-cancel {
+    height: 38px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cat-btn-confirm { background-color: #16a34a; }
+.cat-btn-cancel  { background-color: #64748b; }
+
+.cloud-modal-card {
+    background: #ffffff;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 720px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 22px;
+}
+
+.admin-modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.admin-modal-title { margin: 0; color: #4a6b26; }
+.admin-close-btn { padding: 4px 10px; cursor: pointer; }
+.admin-section-heading { margin: 8px 0; }
+.admin-section-heading.dept-heading { color: #4a6b26; }
+.admin-section-heading.main-heading { color: #15803d; }
+.admin-divider { margin: 14px 0; }
+.admin-logs-box { font-size: 0.82rem; max-height: 180px; overflow-y: auto; }
+
+.large-dispatch-modal-card {
+    background: #ffffff;
+    border-radius: 12px;
+    width: 96vw;
+    max-width: 1180px;
+    min-height: 82vh;
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 24px;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.35);
+    border-top: 6px solid #557a2e;
+}
+
+.dispatch-screen-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 18px; margin-bottom: 18px; }
+
+@media (max-width: 900px) {
+    .dispatch-screen-grid { grid-template-columns: 1fr; }
+}
+
+.dispatch-preview-frame {
+    flex: 1;
+    min-height: 380px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+    padding: 10px;
+}
+
+.admin-dept-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    background: #f8fafc;
+}
+
+.admin-dept-creds { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+
+.admin-dept-creds input {
+    height: 34px;
+    padding: 0 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    font-size: 0.82rem;
+    background: #ffffff;
+}
+
+/* ضمان ظهور أيقونات FontAwesome */
+.fa, .fas, .far, .fal, .fad, .fab,
+[class^="fa-"], [class*=" fa-"] {
+    font-family: "Font Awesome 6 Free", "Font Awesome 5 Free" !important;
+}
+
+.fab, .fa-brands {
+    font-family: "Font Awesome 6 Brands", "Font Awesome 5 Brands" !important;
+}
+
+/* زر لوحة تحكم مدير النظام باللون الكحلي الفاتح */
+#btnOpenAdminPanel {
+    background-color: #2b4c7e !important;
+    border: 1px solid #3d66a3 !important;
+    color: #ffffff !important;
+}
+
+#btnOpenAdminPanel:hover {
+    background-color: #3a629e !important;
+    border-color: #527ec0 !important;
+}
+/* ضمان ظهور صندوق المعاينة والصور وملفات PDF */
+.preview-card .preview-box {
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.preview-card .viewer-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.preview-card .viewer-pdf {
+    width: 100%;
+    height: 420px;
+    border: none;
+}
+/* إخفاء Choose File / No file chosen بالكامل مع الإبقاء على عمل المسح الضوئي */
+#scannerInput,
+.hidden-file-input {
+    display: none !important;
+    visibility: hidden !important;
+    width: 0 !important;
+    height: 0 !important;
+    opacity: 0 !important;
+    position: absolute !important;
+    pointer-events: none !important;
+}
+/* تنسيق جدول الأرشيف (الوارد الأساسي + أرشيف القسم) — أخضر على فاتح بنفس أسلوب الصادر */
+.records-section table,
+.dept-archive-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #ffffff;
+    border: 1.5px solid #bbf7d0;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(27, 67, 50, 0.08);
+}
+
+.records-section thead th,
+.dept-archive-table thead th {
+    background: linear-gradient(180deg, #1f6f4a 0%, #1b4332 100%);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.92rem;
+    padding: 12px 10px;
+    text-align: center;
+    border-bottom: 2px solid #14532d;
+    border-left: 1px solid rgba(255, 255, 255, 0.16);
+    white-space: nowrap;
+}
+
+.records-section thead th:last-child,
+.dept-archive-table thead th:last-child {
+    border-left: none;
+}
+
+.records-section tbody td,
+.dept-archive-table tbody td {
+    padding: 11px 10px;
+    text-align: center;
+    vertical-align: middle;
+    color: #0f172a;
+    font-size: 0.9rem;
+    border-bottom: 1px solid #dcfce7;
+    border-left: 1px solid #eefcf3;
+    background-color: #ffffff;
+}
+
+.records-section tbody td:last-child,
+.dept-archive-table tbody td:last-child {
+    border-left: none;
+}
+
+/* صفوف متناوبة خضراء فاتحة جداً */
+.records-section tbody tr:nth-child(even) td,
+.dept-archive-table tbody tr:nth-child(even) td {
+    background-color: #f0fdf4;
+}
+
+/* تمييز الصف عند المرور بالماوس */
+.records-section tbody tr:hover td,
+.dept-archive-table tbody tr:hover td {
+    background-color: #dcfce7;
+    transition: background-color 0.18s ease;
+}
+
+.records-section tbody tr:last-child td,
+.dept-archive-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* شارات الحالة داخل الجدول لتبقى واضحة على الخلفية الفاتحة */
+.records-section .status-badge,
+.dept-archive-table .status-badge,
+.dept-unreceived-counter {
+    background-color: #dcfce7;
+    color: #14532d;
+    border: 1px solid #86efac;
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-weight: 700;
+    font-size: 0.82rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* شريط عنوان الأرشيف وزر الإرسال الداخلي */
+.records-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.records-title,
+.dept-workspace-title {
+    color: #1b4332;
+    font-weight: 800;
+    margin: 0;
+}
+/* تناوب ثابت (أخضر فاتح / أخضر أغمق قليلاً) لجميع جداول الأرشيف */
+table,
+.records-section table,
+.dept-archive-table,
+.cloud-modal-card table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+/* الصفوف الفردية: أخضر فاتح ثابت */
+table tbody tr:nth-child(odd),
+table tbody tr:nth-child(odd) td,
+.records-section tbody tr:nth-child(odd) td,
+.dept-archive-table tbody tr:nth-child(odd) td {
+    background-color: #dcfce7 !important;
+    color: #0f172a !important;
+}
+
+/* الصفوف الزوجية: أخضر أغمق قليلاً ثابت (للتباين الواضح) */
+table tbody tr:nth-child(even),
+table tbody tr:nth-child(even) td,
+.records-section tbody tr:nth-child(even) td,
+.dept-archive-table tbody tr:nth-child(even) td {
+    background-color: #bbf7d0 !important;
+    color: #0f172a !important;
+}
+
+/* تثبيت اللون عند المؤشر حتى لا يتغير شكل الصفوف */
+table tbody tr:hover,
+table tbody tr:hover td,
+.records-section tbody tr:hover td,
+.dept-archive-table tbody tr:hover td {
+    background-color: inherit !important;
+}
+
+/* فواصل واضحة وثابتة بين الخلايا والصفوف */
+table tbody td,
+.records-section tbody td,
+.dept-archive-table tbody td {
+    border-bottom: 1px solid #86efac !important;
+    border-left: 1px solid #a7f3d0 !important;
+}
+
+table tbody td:last-child,
+.records-section tbody td:last-child,
+.dept-archive-table tbody td:last-child {
+    border-left: none !important;
+}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>البحث في المعاملات والكتب - نظام الصادر والوارد</title>
+
+    <!-- مكتبات الأيقونات والخطوط -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- عميل قاعدة البيانات السحابية Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase.js"></script>
+    
+    <!-- ربط ملف الـ CSS الخارجي -->
+    <link rel="stylesheet" href="../css/search.css">
+</head>
+<body>
+
+<div class="container">
+    <!-- الشريط العلوي -->
+    <header class="top-header">
+        <div class="header-title">
+            <i class="fa-solid fa-search"></i> البحث الفوري والمعاينة
+        </div>
+        <a href="dashboard.html" class="btn-header-home">
+            <i class="fa-solid fa-house"></i> العودة للرئيسية
+        </a>
+    </header>
+
+    <div class="main-layout">
+
+        <!-- القسم الأيمن: قاعدة البيانات والبحث وجدول الكتب -->
+        <div class="content-section">
+
+            <div class="search-card">
+                <div class="search-title">قاعدة بيانات الكتب والمعاملات</div>
+                <div class="search-input-box">
+                    <input type="text" id="globalSearchInput" onkeyup="filterBooks()" placeholder="ادخل رقم الكتاب (مثال: 1) أو الموضوع أو الجهة...">
+                </div>
+                <p class="search-hint">💡 يمكنك البحث بـ: رقم الكتاب، الموضوع، أو اسم الجهة</p>
+            </div>
+
+            <div class="table-card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="col-type">النوع</th>
+                            <th class="col-number">الرقم</th>
+                            <th class="col-date date-col">التاريخ</th>
+                            <th class="col-subject">الموضوع</th>
+                            <th class="col-party">الجهة (المرسل/المستقبل)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="globalTableBody">
+                        <!-- يتم التعبئة تلقائياً من قاعدة البيانات السحابية -->
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <!-- القسم الأيسر: معاينة الوثيقة داخل الإطار -->
+        <div class="details-card">
+            <div class="details-title">
+                <i class="fa-regular fa-clipboard"></i> تفاصيل ومعاينة الكتاب
+            </div>
+
+            <div id="emptyDetails" class="empty-details">
+                <i class="fa-solid fa-clipboard-list"></i>
+                <p>أدخل رقم الكتاب في صندوق البحث أو اضغط على أي كتاب في القائمة لمعاينته هنا مباشرة.</p>
+            </div>
+
+            <div id="detailsBody" class="details-body">
+                <div class="detail-item">
+                    <label>النوع:</label>
+                    <span id="dtType">-</span>
+                </div>
+                <div class="detail-item">
+                    <label>الرقم:</label>
+                    <span id="dtNumber">-</span>
+                </div>
+                <div class="detail-item">
+                    <label>التاريخ:</label>
+                    <span id="dtDate" class="detail-date">-</span>
+                </div>
+                <div class="detail-item">
+                    <label>الجهة (المرسل/المستقبل):</label>
+                    <span id="dtParty">-</span>
+                </div>
+                <div class="detail-item">
+                    <label>الموضوع:</label>
+                    <span id="dtSubject">-</span>
+                </div>
+
+                <div class="preview-viewer" id="dtPreviewViewer">
+                    <span class="no-blob-text" id="dtNoBlobText">لا توجد وثيقة مرفقة</span>
+                    <img id="dtImgViewer" src="" alt="معاينة الوثيقة" class="dt-img-viewer">
+                    <iframe id="dtPdfViewer" class="dt-pdf-viewer"></iframe>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="../js/search.js"></script>
+</body>
+</html>

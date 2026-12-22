@@ -1,0 +1,374 @@
+body, input, button, select, textarea, table, th, td, label, span, div, a, p, h1, h2, h3 {
+    font-family: 'Cairo', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f3f4f6;
+    padding: 15px 25px;
+    color: #333;
+    min-height: 100vh;
+    margin: 0;
+    direction: rtl;
+}
+
+/* الهيدر العلوي باللون القرميدي المميز */
+.top-header {
+    background-color: #b45309;
+    color: white;
+    padding: 14px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    font-size: 22px;
+    font-weight: 800;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.header-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* زر العودة للرئيسية */
+.btn-header-home {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 8px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.2s ease;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.btn-header-home:hover {
+    background-color: white;
+    color: #b45309;
+}
+
+.container {
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* تخطيط القسمين */
+.main-layout {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+@media (max-width: 1024px) {
+    .main-layout {
+        flex-direction: column;
+    }
+
+    .details-card {
+        width: 100%;
+        position: static !important;
+        min-height: auto !important;
+    }
+}
+
+/* قسم البحث والجدول (يمين) */
+.content-section {
+    flex: 2;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.search-card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    border: 1px solid #e2e8f0;
+    text-align: center;
+}
+
+.search-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 12px;
+}
+
+.search-input-box {
+    position: relative;
+    max-width: 520px;
+    margin: 0 auto 10px auto;
+}
+
+.search-input-box input {
+    width: 100%;
+    padding: 10px 20px;
+    border: 2px solid #b45309;
+    border-radius: 25px;
+    outline: none;
+    font-size: 0.95rem;
+    text-align: center;
+    background-color: #ffffff;
+    color: #0f172a;
+}
+
+.search-input-box input:focus {
+    box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.16);
+}
+
+.search-hint {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    margin-top: 8px;
+}
+
+.table-card {
+    background: #ffffff;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    padding: 15px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse !important;
+    table-layout: fixed;
+}
+
+th,
+td {
+    border: 1px solid #cbd5e1 !important;
+    padding: 12px 10px !important;
+    font-size: 0.9rem;
+    text-align: center !important;
+    vertical-align: middle !important;
+    word-wrap: break-word;
+}
+
+th {
+    background-color: #edf2f7;
+    color: #334155;
+    font-weight: 800;
+}
+
+.col-type { width: 13%; }
+.col-number { width: 13%; }
+.col-date { width: 22%; }
+.col-subject { width: 27%; }
+.col-party { width: 25%; }
+
+/* توسيط خانة النوع والتلوين */
+.type-cell {
+    text-align: center !important;
+}
+
+.type-pill-sader {
+    display: inline-block;
+    padding: 3px 14px;
+    border-radius: 999px;
+    background-color: #3b82f6;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.82rem;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.type-pill-wared {
+    display: inline-block;
+    padding: 3px 14px;
+    border-radius: 999px;
+    background-color: #16a34a;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.82rem;
+    line-height: 1.4;
+    text-align: center;
+}
+
+/* توسيط التاريخ والوقت في المنتصف */
+.date-cell,
+.date-before-time-cell {
+    text-align: center !important;
+    white-space: nowrap !important;
+}
+
+.dt-date-part,
+.dt-time-part {
+    display: inline-block;
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+.dt-time-part {
+    margin-right: 6px;
+    font-weight: 700;
+}
+
+tr:hover td {
+    background-color: #ffedd5 !important;
+}
+
+tr.selected-row td {
+    background-color: #fed7aa !important;
+}
+
+.book-row {
+    cursor: pointer;
+}
+
+.empty-row-cell {
+    text-align: center !important;
+    padding: 16px !important;
+    color: #94a3b8;
+}
+
+.details-card {
+    flex: 1;
+    background: #ffffff;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    padding: 20px;
+    min-height: 550px;
+    position: sticky;
+    top: 15px;
+}
+
+.details-title {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #1e293b;
+    border-bottom: 2px solid #b45309;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.empty-details {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 420px;
+    color: #94a3b8;
+    text-align: center;
+    gap: 12px;
+}
+
+.empty-details i {
+    font-size: 3rem;
+    color: #cbd5e1;
+}
+
+.details-body {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: #f8fafc;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border-right: 3px solid #b45309;
+}
+
+.detail-item label {
+    font-size: 0.8rem;
+    color: #64748b;
+    font-weight: bold;
+}
+
+.detail-item span {
+    font-size: 0.92rem;
+    color: #0f172a;
+    font-weight: 600;
+    word-break: break-word;
+}
+
+.detail-date {
+    direction: ltr;
+    text-align: center !important;
+    display: block;
+    white-space: nowrap !important;
+}
+
+.preview-viewer {
+    margin-top: 10px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 6px;
+    min-height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f5f9;
+    overflow: hidden;
+    position: relative;
+}
+
+.no-blob-text {
+    color: #94a3b8;
+    font-size: 0.85rem;
+}
+
+.dt-img-viewer {
+    display: none;
+    max-width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+    width: 100%;
+    height: 250px;
+}
+
+.dt-pdf-viewer {
+    display: none;
+    width: 100%;
+    height: 350px;
+    border: none;
+}
+
+/* فرض خط Font Awesome على الأيقونات وعناصرها الوهمية */
+.fa, .fas, .far, .fal, .fad, .fab,
+.fa-solid, .fa-regular, .fa-light, .fa-duotone, .fa-brands,
+[class^="fa-"], [class*=" fa-"],
+.fa::before, .fas::before, .far::before, .fal::before, .fad::before, .fab::before,
+.fa-solid::before, .fa-regular::before, .fa-light::before, .fa-duotone::before, .fa-brands::before,
+[class^="fa-"]::before, [class*=" fa-"]::before {
+    font-family: "Font Awesome 6 Free", "Font Awesome 5 Free" !important;
+    font-weight: 900;
+}
+
+.fa-regular, .far,
+.fa-regular::before, .far::before {
+    font-family: "Font Awesome 6 Free", "Font Awesome 5 Free" !important;
+    font-weight: 400;
+}
+
+.fab, .fa-brands,
+.fab::before, .fa-brands::before {
+    font-family: "Font Awesome 6 Brands", "Font Awesome 5 Brands" !important;
+    font-weight: 400;
+}

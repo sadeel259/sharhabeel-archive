@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قاعدة البيانات الكلية للكتب الرسمية - بلدية شرحبيل بن حسنة</title>
+
+    <!-- الخطوط والأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- عميل قاعدة البيانات السحابية Supabase -->
+   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-config.js"></script>
+
+    <link rel="stylesheet" href="../css/books.css">
+  </head>
+ <body>
+
+<div class="container">
+    <header class="top-header">
+        <div class="header-title">
+            <i class="fa-solid fa-database"></i> قاعدة البيانات الكلية للكتب الرسمية
+        </div>
+        <a href="dashboard.html" class="btn-header-home">
+            <i class="fa-solid fa-house"></i> العودة للرئيسية
+        </a>
+    </header>
+
+    <div class="main-layout">
+        <div class="content-section">
+            <div class="search-card">
+                <div class="search-input-box">
+                    <input type="text" id="globalSearchInput" onkeyup="filterBooks()" placeholder="ادخل رقم الكتاب (مثال: 2) أو الموضوع...">
+                </div>
+
+                <div class="filter-buttons">
+                    <button type="button" class="filter-btn active" onclick="setFilter('all', this)">جميع الكتب</button>
+                    <button type="button" class="filter-btn" onclick="setFilter('sader', this)">كتب الصادر فقط</button>
+                    <button type="button" class="filter-btn" onclick="setFilter('wared', this)">كتب الوارد فقط</button>
+                    <button type="button" class="filter-btn backup-btn" onclick="exportBackup()"><i class="fa-solid fa-download"></i> نسخة احتياطية</button>
+                    <button type="button" class="filter-btn backup-btn" onclick="triggerRestore()"><i class="fa-solid fa-upload"></i> استعادة</button>
+                    <input type="file" id="restoreFile" style="display: none;" accept=".json" onchange="importBackup(event)">
+                </div>
+            </div>
+
+            <div class="table-card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 12%;">النوع</th>
+                            <th style="width: 12%;">الرقم</th>
+                            <th style="width: 18%;" class="date-col">التاريخ</th>
+                            <th style="width: 25%;">الموضوع</th>
+                            <th style="width: 23%;">الجهة (المرسل/المستقبل)</th>
+                            <th style="width: 10%; text-align: center;">إجراء</th>
+                        </tr>
+                    </thead>
+                    <tbody id="globalTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="details-card">
+            <div class="details-title">
+                <i class="fa-regular fa-folder-open"></i> تفاصيل ومعاينة الكتاب
+            </div>
+
+            <div id="emptyDetails" class="empty-details">
+                <i class="fa-solid fa-book-open"></i>
+                <p>انقر على أي كتاب من القائمة لعرض كامل تفاصيله وصورته هنا.</p>
+            </div>
+
+            <div id="detailsBody" class="details-body" style="display: none;">
+                <div class="detail-item">
+                    <label>نوع الكتاب:</label>
+                    <span id="dtType">-</span>
+                </div>
+                <div class="detail-item">
+                    <label>رقم الكتاب:</label>
+                    <span id="dtNumber">-</span>
+                </div>
+                <div class="detail-item">
+                    <label>التاريخ:</label>
+                    <span id="dtDate" style="direction: ltr; text-align: center; display: block; white-space: nowrap !important;">-</span>
+                </div>
+                <div class="detail-item">
+                    <label>الجهة (المرسل / المستقبل):</label>
+                    <span id="dtParty">-</span>
+                </div>
+                <div class="detail-item">
+                    <label>الموضوع:</label>
+                    <span id="dtSubject">-</span>
+                </div>
+
+                <div class="preview-viewer" id="dtPreviewViewer">
+                    <span style="color: #94a3b8; font-size: 0.85rem;" id="dtNoBlobText">لا توجد وثيقة مرفقة</span>
+                    <img id="dtImgViewer" src="" alt="معاينة الوثيقة" style="display: none; max-width: 100%; max-height: 300px; object-fit: contain; margin: 0 auto;">
+                    <iframe id="dtPdfViewer" style="display: none; width: 100%; height: 300px; border: none;"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="../js/books.js"></script>
+
+
+</body>
+</html>

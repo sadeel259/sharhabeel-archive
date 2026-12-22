@@ -1,0 +1,132 @@
+* {
+    box-sizing: border-box;
+    font-family: 'Cairo', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #0e3a16; /* الأخضر/الزيتي الملكي الرسمي */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.login-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    padding: 40px 30px;
+    text-align: center;
+}
+
+.logo-icon {
+    width: 65px;
+    height: 65px;
+    background-color: #eff6ff;
+    color: #1d4ed8;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin: 0 auto 20px auto;
+    box-shadow: 0 4px 10px rgba(29, 78, 216, 0.1);
+}
+
+.login-title {
+    font-size: 1.3rem;
+    color: #1e293b;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.login-subtitle {
+    font-size: 0.95rem;
+    color: #475569;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    text-align: right;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.input-group label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #334155;
+}
+
+.input-with-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-with-icon i {
+    position: absolute;
+    right: 14px;
+    color: #94a3b8;
+    font-size: 1rem;
+}
+
+.input-with-icon input {
+    width: 100%;
+    padding: 12px 42px 12px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.2s ease;
+    background-color: #f8fafc;
+}
+
+.input-with-icon input:focus {
+    border-color: #2563eb;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.btn-login {
+    background-color: #1e293b;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 10px;
+    box-shadow: 0 4px 12px rgba(30, 41, 59, 0.2);
+}
+
+.btn-login:hover {
+    background-color: #0f172a;
+    transform: translateY(-1px);
+}
+
+.copyright-bar {
+    margin-top: 20px;
+    font-size: 0.85rem;
+    color: #e2e8f0;
+    font-weight: 600;
+    text-align: center;
+    letter-spacing: 0.3px;
+    opacity: 0.9;
+}

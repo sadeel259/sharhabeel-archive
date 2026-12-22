@@ -1,0 +1,452 @@
+/* بدلاً من *, *::before, *::after */
+body, input, button, select, textarea, table, th, td, label, span, div, a, p, h1, h2, h3 {
+    font-family: 'Cairo', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+/* الهيدر العلوي باللون البنفسجي المميز */
+.top-header {
+    background-color: #6b21a8;
+    color: white;
+    padding: 14px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    font-size: 22px;
+    font-weight: 800;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.header-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* زر العودة للرئيسية */
+.btn-header-home {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 8px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.2s ease;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.btn-header-home:hover {
+    background-color: white;
+    color: #6b21a8;
+}
+
+.container {
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* تخطيط القسمين */
+.main-layout {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+@media (max-width: 1024px) {
+    .main-layout {
+        flex-direction: column;
+    }
+
+    .details-card {
+        width: 100%;
+        position: static !important;
+        min-height: auto !important;
+    }
+}
+
+/* قسم البحث والجدول (يمين) */
+.content-section {
+    flex: 2;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.search-card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    border: 1px solid #e2e8f0;
+    text-align: center;
+}
+
+.search-input-box {
+    position: relative;
+    max-width: 520px;
+    margin: 0 auto 15px auto;
+}
+
+.search-input-box input {
+    width: 100%;
+    padding: 10px 20px;
+    border: 2px solid #6b21a8;
+    border-radius: 25px;
+    outline: none;
+    font-size: 0.95rem;
+    text-align: center;
+    background-color: #ffffff;
+    color: #0f172a;
+}
+
+.search-input-box input:focus {
+    box-shadow: 0 0 0 3px rgba(107, 33, 168, 0.15);
+}
+
+/* أزرار الفلترة والنسخ الاحتياطي */
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.filter-btn {
+    background-color: #f1f5f9;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background-color: #6b21a8;
+    color: white;
+    border-color: #6b21a8;
+}
+
+.backup-btn {
+    background-color: #faf5ff;
+    color: #6b21a8;
+    border-color: #d8b4fe;
+}
+
+.backup-btn:hover {
+    background-color: #6b21a8;
+    color: white;
+    border-color: #6b21a8;
+}
+
+.hidden-restore-input {
+    display: none;
+}
+
+.table-card {
+    background: #ffffff;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    padding: 15px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse !important;
+    table-layout: fixed;
+}
+
+th,
+td {
+    border: 1px solid #cbd5e1 !important;
+    padding: 12px 10px !important;
+    font-size: 0.9rem;
+    text-align: center !important;
+    vertical-align: middle !important;
+    word-wrap: break-word;
+}
+
+th {
+    background-color: #edf2f7;
+    color: #334155;
+    font-weight: 800;
+}
+
+.col-type { width: 12%; }
+.col-number { width: 12%; }
+.col-date { width: 18%; }
+.col-subject { width: 25%; }
+.col-party { width: 23%; }
+.col-action { width: 10%; }
+
+.date-cell {
+    white-space: nowrap !important;
+    direction: ltr !important;
+    text-align: center !important;
+    width: 120px;
+}
+
+tr:hover td {
+    background-color: #f3e8ff !important;
+}
+
+tr.selected-row td {
+    background-color: #e9d5ff !important;
+}
+
+.table-row-clickable {
+    cursor: pointer;
+}
+
+.action-cell-center {
+    text-align: center !important;
+}
+
+.empty-result-cell {
+    text-align: center !important;
+    padding: 16px !important;
+    color: #94a3b8;
+}
+
+.badge-sader {
+    background-color: #3b82f6;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.badge-wared {
+    background-color: #10b981;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.type-pill-sader {
+    display: inline-block;
+    padding: 3px 14px;
+    border-radius: 999px;
+    background-color: #3b82f6;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.82rem;
+    line-height: 1.4;
+}
+
+.type-pill-wared {
+    display: inline-block;
+    padding: 3px 14px;
+    border-radius: 999px;
+    background-color: #16a34a;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.82rem;
+    line-height: 1.4;
+}
+
+.btn-icon-delete-red {
+    background-color: #dc2626;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.2s ease;
+}
+
+.btn-icon-delete-red:hover {
+    background-color: #b91c1c;
+}
+
+.date-before-time-cell {
+    text-align: center;
+    white-space: nowrap;
+}
+
+.dt-date-part,
+.dt-time-part {
+    display: inline-block;
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+.dt-time-part {
+    margin-right: 6px;
+}
+
+.details-card {
+    flex: 1;
+    background: #ffffff;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    padding: 20px;
+    min-height: 550px;
+    position: sticky;
+    top: 15px;
+}
+
+.details-title {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #1e293b;
+    border-bottom: 2px solid #6b21a8;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.empty-details {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 420px;
+    color: #94a3b8;
+    text-align: center;
+    gap: 12px;
+}
+
+.empty-details i {
+    font-size: 3rem;
+    color: #cbd5e1;
+}
+
+.details-body {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: #f8fafc;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border-right: 3px solid #6b21a8;
+}
+
+.detail-item label {
+    font-size: 0.8rem;
+    color: #64748b;
+    font-weight: bold;
+}
+
+.detail-item span {
+    font-size: 0.92rem;
+    color: #0f172a;
+    font-weight: 600;
+    word-break: break-word;
+}
+
+.detail-date-value {
+    direction: ltr;
+    text-align: center;
+    display: block;
+    white-space: nowrap !important;
+}
+
+.preview-viewer {
+    margin-top: 10px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 6px;
+    min-height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f5f9;
+    overflow: hidden;
+    position: relative;
+}
+
+.preview-viewer iframe,
+.preview-viewer img {
+    width: 100%;
+    height: 250px;
+    border: none;
+    object-fit: contain;
+}
+
+.no-blob-text {
+    color: #94a3b8;
+    font-size: 0.85rem;
+}
+
+.dt-img-viewer {
+    display: none;
+    max-width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+.dt-pdf-viewer {
+    display: none;
+    width: 100%;
+    height: 300px;
+    border: none;
+}
+
+/* فرض اتجاه وتنسيق حقل التاريخ ليبدأ من اليمين وبعرض عربي متناسق */
+input[type="date"] {
+    direction: rtl;
+    text-align: right;
+    font-family: 'Cairo', sans-serif;
+}
+
+/* جعل أجزاء التاريخ تظهر بالترتيب (اليوم - الشهر - السنة) في متصفحات كروم وسفاري */
+input[type="date"]::-webkit-datetime-edit {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 3px;
+}
+
+.fa, .fas, .far, .fal, .fad, .fab,
+.fa-solid, .fa-regular, .fa-light, .fa-duotone, .fa-brands,
+[class^="fa-"], [class*=" fa-"] {
+    font-family: "Font Awesome 6 Free", "Font Awesome 5 Free" !important;
+    font-weight: 900;
+}
+
+.fa-regular, .far {
+    font-weight: 400;
+}
+
+.fab, .fa-brands {
+    font-family: "Font Awesome 6 Brands", "Font Awesome 5 Brands" !important;
+    font-weight: 400;
+}

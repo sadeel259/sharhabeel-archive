@@ -1,0 +1,831 @@
+/* ==========================================================================
+   1. الإعدادات العامة والمتغيرات الأساسية
+   ========================================================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body, button, input, select, textarea, table, th, td {
+    font-family: 'Cairo', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --primary-sader: #1d4ed8;
+    --primary-sader-hover: #1e40af;
+    --bg-page: #eef2f5;
+    --card-bg: #ffffff;
+    --border-color: #cbd5e1;
+}
+
+body {
+    background-color: var(--bg-page);
+    padding: 15px 25px;
+    margin: 0;
+    color: #333;
+    min-height: 100vh;
+}
+
+body.auth-locked .app-shell {
+    display: none !important;
+}
+
+.hidden-file-input {
+    display: none;
+}
+
+/* ==========================================================================
+   2. الشريط العلوي وشريط الحساب
+   ========================================================================== */
+.top-header {
+    background-color: var(--primary-sader);
+    color: white;
+    padding: 14px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    font-size: 24px;
+    font-weight: 800;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn-header-home {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 8px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    font-size: 16px;
+}
+
+.btn-header-home:hover {
+    background-color: white;
+    color: var(--primary-sader);
+}
+
+.top-session-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 18px;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 0.9rem;
+}
+
+.session-bar-btns {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.session-mini-btn {
+    height: 35px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-blue { background-color: #2563eb; }
+.btn-teal { background-color: #0d9488; }
+.btn-navy { background-color: #1e3a8a; }
+.btn-red  { background-color: #dc2626; }
+
+/* ==========================================================================
+   3. التخطيط الرئيسي، البطاقات، وتطابق ارتفاع المعاينة مع الحقول
+   ========================================================================== */
+.container-fullscreen {
+    width: 100%;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    padding: 25px;
+}
+
+.main-layout {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 25px;
+    align-items: stretch;
+    width: 100%;
+}
+
+@media (max-width: 980px) {
+    .main-layout {
+        flex-direction: column;
+    }
+}
+
+.card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.card-title {
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: #2c3e50;
+    margin-bottom: 15px;
+    text-align: right;
+    border-bottom: 2px solid #1d4ed8;
+    padding-bottom: 8px;
+}
+
+.form-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* بطاقة المعاينة تطابق ارتفاع بطاقة الحقول المجاورة تماماً */
+.preview-card,
+.preview-card-shell {
+    flex: 1.15;
+    display: flex;
+    flex-direction: column;
+}
+
+.preview-box,
+.preview-box-shell {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    border: 2px dashed #bdc3c7;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #f8f9fa;
+    position: relative;
+    overflow: hidden;
+    padding: 8px;
+}
+
+.preview-placeholder-text {
+    margin: auto;
+    padding: 16px;
+    text-align: center;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.viewer-img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: none;
+    margin: auto;
+}
+
+/* الآيفريم داخل المعاينة يأخذ نفس حجم صندوق المعاينة المحاذي للحقول */
+.viewer-pdf,
+.preview-box iframe,
+.preview-box-shell iframe {
+    width: 100%;
+    height: 100%;
+    flex: 1;
+    min-height: 0;
+    border: none;
+    display: none;
+}
+
+/* ==========================================================================
+   4. الحقول، التصنيفات، الإرسال الداخلي، والأزرار
+   ========================================================================== */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+    text-align: right;
+}
+
+.form-group label {
+    font-weight: bold;
+    color: #34495e;
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    font-size: 0.95rem;
+    outline: none;
+    background-color: #fdfdfd;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: #4f46e5;
+    background-color: #fff;
+}
+
+.category-input-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.category-input-group select {
+    flex: 1;
+}
+
+.btn-add-cat,
+.btn-delete-cat {
+    border: none;
+    border-radius: 5px;
+    padding: 0 14px;
+    height: 42px;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.88rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.btn-add-cat { background-color:#1d4ed8 ; }
+.btn-add-cat:hover { background-color: #1d4ed8; }
+.btn-delete-cat { background-color: #dc2626; }
+
+.internal-send-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.internal-send-row select { flex: 1; }
+
+.btn-internal-send {
+    height: 42px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 5px;
+    background-color: #1d4ed8;
+    color: #ffffff;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.buttons-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 10px;
+}
+
+.btn {
+    padding: 12px 15px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-weight: bold;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn:hover { opacity: 0.92; }
+
+.btn-save, .btn-save-mode       { background-color: #27ae60; }
+.btn-update-mode                 { background-color: #ea580c; }
+.btn-scan, .btn-scan-exact       { background-color: #16a085; }
+.btn-reset, .btn-reset-exact     { background-color: #f10e0e; }
+.btn-preview, .btn-preview-exact { background-color: #2980b9; }
+
+/* ==========================================================================
+   5. التقويم والوقت المخصص (AM / PM)
+   ========================================================================== */
+.date-field-wrapper { position: relative; }
+
+.rtl-dt-input {
+    direction: rtl;
+    text-align: right;
+    unicode-bidi: isolate;
+}
+
+.custom-dt-popup {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    width: 340px;
+    max-width: 100%;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.22);
+    padding: 12px;
+    z-index: 9998;
+    display: none;
+}
+
+.custom-dt-popup.open { display: block; }
+
+.dt-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.dt-title-btn, .dt-nav-btn {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 0.86rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.dt-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+.dt-grid-7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 10px; }
+
+.dt-cell-btn {
+    padding: 7px 4px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #0f172a;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+}
+
+.dt-cell-btn:hover { background: #e2e8f0; }
+.dt-cell-btn.active { background: #1d4ed8; color: #ffffff; border-color: #1d4ed8; }
+
+.dt-time-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px solid #e2e8f0;
+    font-size: 0.84rem;
+    font-weight: 700;
+}
+
+.dt-time-inputs { display: flex; align-items: center; gap: 4px; }
+.dt-time-inputs input, .dt-time-inputs select {
+    height: 32px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 0 6px;
+    font-size: 0.84rem;
+    font-weight: 700;
+}
+.dt-time-inputs input { width: 44px; text-align: center; }
+
+.dt-done-btn {
+    height: 32px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 6px;
+    background: #16a34a;
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   6. جدول الأرشيف الأزرق وأزرار الإجراءات
+   ========================================================================== */
+.records-section {
+    margin-top: 25px;
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #93c5fd;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 6px -1px rgba(29, 78, 216, 0.08);
+}
+
+.records-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.records-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #040406;
+}
+
+.btn-dispatches-log {
+    height: 36px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 6px;
+    background-color: #332ffa;
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse !important;
+    margin-top: 10px;
+    background-color: #eff6ff;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid #93c5fd !important;
+}
+
+th {
+    background-color: #2156e9;
+    color: #ffffff;
+    padding: 12px;
+    font-size: 0.95rem;
+    text-align: center !important;
+    vertical-align: middle !important;
+    border: 1px solid #1e40af !important;
+}
+
+th.th-actions {
+    text-align: center !important;
+    min-width: 185px;
+}
+
+td {
+    padding: 12px;
+    border: 1px solid #bfdbfe !important;
+    font-size: 0.9rem;
+    color: #0f172a;
+    text-align: center !important;
+    vertical-align: middle !important;
+}
+
+tbody tr:nth-child(odd)  { background-color: #eff6ff; }
+tbody tr:nth-child(even) { background-color: #dbeafe; }
+tbody tr:hover           { background-color: #bfdbfe; }
+
+.actions-cell, .action-btns, .row-actions-group {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.action-btn, .btn-action-custom, .btn-action {
+    border: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: white;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: opacity 0.2s;
+}
+
+.action-btn:hover, .btn-action-custom:hover, .btn-action:hover { opacity: 0.88; }
+
+.btn-view-doc, .btn-view-action     { background-color: #2980b9; }
+.btn-print-doc, .btn-print-action   { background-color: #16a085; }
+.btn-delete-doc, .btn-delete-action { background-color: #e74c3c; }
+.btn-edit-action                    { background-color: #ea580c; }
+
+.row-action-icon-btn {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 6px;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.action-edit-icon   { background-color: #ea580c; }
+.action-send-icon   { background-color: #7c3aed; }
+.action-view-icon   { background-color: #0d9488; }
+.action-print-icon  { background-color: #2563eb; }
+.action-delete-icon { background-color: #dc2626; }
+
+/* ==========================================================================
+   7. أرشيف الأقسام الداخلية والنوافذ المنبثقة ولوحة الإدارة
+   ========================================================================== */
+.dept-portal-panel {
+    display: none;
+    margin: 18px 0;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-top: 4px solid #0d9488;
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.dept-workspace-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.dept-workspace-title-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.dept-workspace-title { margin: 0; color: #0f766e; }
+
+.dept-unreceived-counter {
+    display: none;
+    background: #fef3c7;
+    color: #b45309;
+    border: 1px solid #fcd34d;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 800;
+}
+
+.dept-search-input {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+
+.dept-archive-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+
+.receipt-badge-done {
+    display: inline-block;
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #86efac;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.78rem;
+}
+
+.receipt-badge-pending {
+    display: inline-block;
+    background: #fef3c7;
+    color: #b45309;
+    border: 1px solid #fcd34d;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.78rem;
+}
+
+.row-unreceived { background-color: #fffbeb; }
+
+.login-gate-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.62);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    padding: 16px;
+}
+
+.login-gate-backdrop.open { display: flex; }
+
+.login-box-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 390px;
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.28);
+    border-top: 5px solid #1d4ed8;
+}
+
+.login-box-title { margin: 0 0 6px 0; font-size: 1.15rem; font-weight: 800; color: #1e293b; text-align: center; }
+.login-box-sub { margin: 0 0 18px 0; font-size: 0.84rem; color: #64748b; text-align: center; }
+.login-field { margin-bottom: 14px; }
+.login-field label { display: block; font-weight: 700; font-size: 0.88rem; margin-bottom: 5px; }
+.login-field input { width: 100%; height: 42px; padding: 0 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.9rem; }
+.login-actions-row { display: flex; gap: 8px; }
+
+.login-submit-btn {
+    flex: 1;
+    height: 44px;
+    border: none;
+    border-radius: 6px;
+    background-color: #1d4ed8;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.login-cancel-btn {
+    height: 44px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 6px;
+    background-color: #2e6fca;
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cat-modal-backdrop, .cloud-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.62);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10001;
+    padding: 16px;
+}
+
+.cat-modal-backdrop.open, .cloud-modal-backdrop.open { display: flex; }
+
+.cat-modal-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+    border-top: 4px solid #1d4ed8;
+}
+
+.dept-login-card { max-width: 400px; border-top-color: #0d9488; }
+.cat-modal-title { margin: 0 0 8px 0; font-size: 1.05rem; font-weight: 800; color: #1e293b; }
+.cat-modal-hint { margin: 0 0 12px 0; font-size: 0.83rem; color: #64748b; }
+
+.cat-modal-input {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    margin-bottom: 14px;
+}
+
+.cat-modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+.cat-btn-confirm, .cat-btn-cancel {
+    height: 38px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cat-btn-confirm { background-color: #1d4ed8; }
+.cat-btn-cancel  { background-color: #64748b; }
+
+.cloud-modal-card {
+    background: #ffffff;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 720px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 22px;
+}
+
+.admin-modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.admin-modal-title { margin: 0; color: #1e3a8a; }
+.admin-close-btn { padding: 4px 10px; cursor: pointer; }
+.admin-section-heading { margin: 8px 0; }
+.admin-section-heading.dept-heading { color: #0f766e; }
+.admin-section-heading.main-heading { color: #1e3a8a; }
+.admin-divider { margin: 14px 0; }
+.admin-logs-box { font-size: 0.82rem; max-height: 180px; overflow-y: auto; }
+
+.large-dispatch-modal-card {
+    background: #ffffff;
+    border-radius: 12px;
+    width: 96vw;
+    max-width: 1180px;
+    min-height: 82vh;
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 24px;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.35);
+    border-top: 6px solid #1d4ed8;
+}
+
+.dispatch-screen-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 18px; margin-bottom: 18px; }
+
+@media (max-width: 900px) {
+    .dispatch-screen-grid { grid-template-columns: 1fr; }
+}
+
+.dispatch-preview-frame {
+    flex: 1;
+    min-height: 380px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+    padding: 10px;
+}
+
+.admin-dept-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    background: #f8fafc;
+}
+
+.admin-dept-creds { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+
+.admin-dept-creds input {
+    height: 34px;
+    padding: 0 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    font-size: 0.82rem;
+    background: #ffffff;
+}
+
+.fa, .fas, .far, .fal, .fad, .fab,
+[class^="fa-"], [class*=" fa-"] {
+    font-family: "Font Awesome 6 Free", "Font Awesome 5 Free" !important;
+}
+
+.fab, .fa-brands {
+    font-family: "Font Awesome 6 Brands", "Font Awesome 5 Brands" !important;
+}

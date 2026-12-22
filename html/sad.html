@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام الصادر والوارد - تسجيل كتاب صادر</title>
+
+    <!-- مكتبة الأيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- خط Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- ملفات التنسيق -->
+    <link rel="stylesheet" href="css/sader.css">
+    <link rel="stylesheet" href="css/sader-extras.css?v=10">
+</head>
+<body>
+
+    <!-- نافذة تبديل الحساب -->
+    <div class="login-gate-backdrop" id="loginGateModal" hidden>
+        <div class="login-box-card">
+            <h3 class="login-box-title">تبديل الحساب</h3>
+            <p class="login-box-sub">أدخل البريد الإلكتروني أو اسم المستخدم وكلمة المرور لتبديل الحساب</p>
+            <div class="login-field">
+                <label for="gateUsername">اسم المستخدم أو البريد</label>
+                <input type="text" id="gateUsername" autocomplete="username" placeholder="أدخل اسم المستخدم أو البريد">
+            </div>
+            <div class="login-field">
+                <label for="gatePassword">كلمة المرور</label>
+                <input type="password" id="gatePassword" autocomplete="current-password" placeholder="أدخل كلمة المرور">
+            </div>
+            <div class="login-actions-row">
+                <button type="button" class="login-submit-btn" onclick="submitLoginBox()">
+                    <i class="fa-solid fa-right-to-bracket"></i> تبديل
+                </button>
+                <button type="button" class="login-cancel-btn" onclick="closeLoginBox()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة دخول قسم داخلي مستقل -->
+    <div class="cat-modal-backdrop" id="deptLoginModal" hidden>
+        <div class="cat-modal-card dept-login-card">
+            <h4 class="cat-modal-title"><i class="fa-solid fa-building-lock"></i> دخول شاشة وأرشيف القسم الداخلي</h4>
+            <p class="cat-modal-hint">أدخل بيانات الحساب الخاصة بقسمك لعرض أرشيف قسمك وتأكيد استلام الكتب الواردة إليه.</p>
+            <div class="login-field">
+                <label for="deptGateUsername">اسم مستخدم أو بريد القسم</label>
+                <input type="text" id="deptGateUsername" placeholder="مثال: dept_finance@municipality.local">
+            </div>
+            <div class="login-field">
+                <label for="deptGatePassword">كلمة مرور القسم</label>
+                <input type="password" id="deptGatePassword" placeholder="أدخل كلمة مرور القسم">
+            </div>
+            <div class="cat-modal-actions">
+                <button type="button" class="cat-btn-cancel" onclick="closeDeptLoginModal()">إغلاق</button>
+                <button type="button" class="cat-btn-confirm btn-teal" onclick="submitDeptLoginModal()">
+                    <i class="fa-solid fa-right-to-bracket"></i> دخول القسم
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة إضافة تصنيف جديد -->
+    <div class="cat-modal-backdrop" id="addCategoryModal" hidden>
+        <div class="cat-modal-card">
+            <h4 class="cat-modal-title">إضافة تصنيف جديد</h4>
+            <p class="cat-modal-hint">يبدأ التصنيف تلقائياً بـ <strong>س/32/</strong> — أكملي الرقم أو الرمز بعده (مثال: 9 أو 20).</p>
+            <input type="text" id="newCategoryInput" class="cat-modal-input" value="س/32/">
+            <div class="cat-modal-actions">
+                <button type="button" class="cat-btn-cancel" onclick="closeAddCategoryModal()">إلغاء</button>
+                <button type="button" class="cat-btn-confirm" onclick="confirmAddCategory()">حفظ التصنيف</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-shell">
+        <!-- الهيدر العلوي -->
+        <header class="top-header">
+            <div class="header-title">قسم تسجيل كتب الصادر</div>
+            <div class="header-actions">
+                <a href="dashboard.html" class="btn-header-home">
+                    <i class="fa-solid fa-house"></i> العودة للرئيسية
+                </a>
+            </div>
+        </header>
+
+        <!-- شريط الحساب -->
+        <div class="top-session-bar" id="topSessionBar">
+            <div>
+                <i class="fa-solid fa-user-shield"></i> <strong>الحساب:</strong> <span id="currentSessionLabel">جاري التحقق من الجلسة...</span>
+            </div>
+            <div class="session-bar-btns">
+                <button type="button" class="session-mini-btn btn-blue" onclick="openLoginBox()">
+                    <i class="fa-solid fa-key"></i> تبديل الحساب
+                </button>
+                <button type="button" class="session-mini-btn btn-teal" id="btnOpenDeptPortal" onclick="openDeptLoginModal()" style="display:none;">
+                    <i class="fa-solid fa-building-user"></i> شاشة وأرشيف قسم
+                </button>
+                <button type="button" class="session-mini-btn btn-navy" id="btnOpenAdminPanel" onclick="openCloudAdminModal()" style="display:none;">
+                    <i class="fa-solid fa-sliders"></i> لوحة تحكم مدير النظام (حسابات وصلاحيات الأقسام)
+                </button>
+            </div>
+        </div>
+
+        <div class="container-fullscreen">
+            <div class="main-layout">
+
+                <!-- قسم بيانات كتاب الصادر -->
+                <div class="card form-card">
+                    <div class="card-title">بيانات كتاب الصادر</div>
+
+                    <div class="form-group">
+                        <label for="saderNumber">رقم الصادر:</label>
+                        <input type="text" id="saderNumber" placeholder="أدخل رقم الصادر يدوياً (مثال: 1، 2، 3)...">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="saderCategory">تصنيف الكتاب:</label>
+                        <div class="category-input-group">
+                            <select id="saderCategory">
+                                <option value="">اختر التصنيف...</option>
+                                <option value="إداري">إداري</option>
+                                <option value="مالي">مالي</option>
+                                <option value="سري">سري</option>
+                            </select>
+
+                            <button type="button" class="btn-add-cat" onclick="addNewCategory()" title="إضافة تصنيف جديد">
+                                <i class="fa-solid fa-plus"></i> إضافة
+                            </button>
+
+                            <button type="button" class="btn-delete-cat" onclick="deleteSelectedCategory()" title="حذف التصنيف المحدد">
+                                <i class="fa-solid fa-trash"></i> حذف
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="saderDate">تاريخ ووقت الصادر (AM / PM):</label>
+                        <div class="date-field-wrapper" id="saderDateWrapper">
+                            <input type="text" id="saderDate" class="rtl-dt-input" placeholder="اختر التاريخ والوقت..." autocomplete="off" onclick="openCustomDatePicker(event)">
+                            <div class="custom-dt-popup" id="customDtPopup"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="internalDepartment">إرسال داخلي للدوائر الداخلية:</label>
+                        <div class="internal-send-row">
+                            <select id="internalDepartment">
+                                <option value="">اختر الدائرة الداخلية...</option>
+                                <option value="مكتب الرئيس">مكتب الرئيس</option>
+                                <option value="مدير البلدية">مدير البلدية</option>
+                                <option value="المدير الإداري">المدير الإداري</option>
+                                <option value="المالية">المالية</option>
+                                <option value="شؤون الموظفين">شؤون الموظفين</option>
+                                <option value="قسم التنظيم">قسم التنظيم</option>
+                                <option value="الشؤون القانونية">الشؤون القانونية</option>
+                                <option value="وحدة التنمية">وحدة التنمية</option>
+                                <option value="مكتب تكافؤ الفرص"> تكافؤ الفرص</option>
+                                <option value="منطقة الريان">منطقة الريان</option>
+                                <option value="منطقة كريمة">منطقة كريمة</option>
+                            </select>
+                            <button type="button" class="btn-internal-send" onclick="sendInternalFromForm()">
+                                <i class="fa-solid fa-paper-plane"></i> إرسال داخلي
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="receiverName">الجهة الصادر إليها الكتاب:</label>
+                        <input type="text" id="receiverName" placeholder="مثال: وزارة الإدارة المحلية">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">موضوع الكتاب:</label>
+                        <textarea id="subject" rows="3" placeholder="تفاصيل موضوع الكتاب الصادر..."></textarea>
+                    </div>
+
+                    <input type="file" id="scannerInput" accept="image/*,application/pdf" class="hidden-file-input" onchange="previewScannedDocument(event)">
+
+                    <div class="buttons-grid">
+                        <button type="button" id="saveUpdateBtn" class="btn btn-save btn-save-mode" onclick="saveBook('مسجل')">
+                            <i class="fa-solid fa-floppy-disk" id="saveUpdateIcon"></i> <span id="saveUpdateText">تسجيل الكتاب</span>
+                        </button>
+
+                        <button type="button" class="btn btn-scan btn-scan-exact" onclick="triggerScan()">
+                            <i class="fa-solid fa-print"></i> مسح ضوئي
+                        </button>
+
+                        <button type="button" id="btnPrintPreview" class="btn btn-preview btn-preview-exact" onclick="printCurrentPreview()">
+                            <i class="fa-solid fa-print"></i> طباعة الكتاب
+                        </button>
+
+                        <button type="button" class="btn btn-reset btn-reset-exact" onclick="resetForm()">
+                            <i class="fa-solid fa-eraser"></i> مسح البيانات من النموذج
+                        </button>
+                    </div>
+                </div>
+
+                <!-- قسم معاينة الوثيقة الممسوحة -->
+                <div class="card preview-card preview-card-shell">
+                    <div class="card-title">معاينة الوثيقة الممسوحة (الأرشيف الأساسي)</div>
+                    <div class="preview-box preview-box-shell" id="previewContainer">
+                        <span id="previewPlaceholder" class="preview-placeholder-text">سيظهر الكتاب الممسوح ضوئياً هنا</span>
+                        <img id="imageViewer" src="" alt="الكتاب الممسوح" class="viewer-img">
+                        <iframe id="pdfViewer" class="viewer-pdf" title="معاينة ملف PDF"></iframe>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- شاشة وأرشيف القسم الداخلي المستقل -->
+            <div id="deptIsolatedWorkspace" class="dept-portal-panel" style="display:none;">
+                <div class="dept-workspace-header">
+                    <div class="dept-workspace-title-group">
+                        <h3 id="deptIsolatedTitle" class="dept-workspace-title"></h3>
+                        <span id="deptUnreceivedCounterBadge" class="dept-unreceived-counter"></span>
+                    </div>
+                    <button type="button" class="session-mini-btn btn-red" onclick="logoutDepartmentWorkspace()">
+                        <i class="fa-solid fa-right-from-bracket"></i> خروج من شاشة القسم
+                    </button>
+                </div>
+                <input type="text" id="deptIsolatedSearchInput" class="dept-search-input" oninput="searchIsolatedDepartmentArchive(this.value)"
+                       placeholder="بحث مستقل داخل أرشيف هذا القسم فقط (رقم الكتاب، التصنيف، الموضوع، المرسل)...">
+                <table class="dept-archive-table">
+                    <thead>
+                        <tr>
+                            <th>رقم الصادر</th>
+                            <th>التصنيف</th>
+                            <th>الموضوع</th>
+                            <th>مَن أرسله</th>
+                            <th>تاريخ الإرسال</th>
+                            <th>حالة الاستلام</th>
+                            <th>إجراءات القسم</th>
+                        </tr>
+                    </thead>
+                    <tbody id="deptIsolatedArchiveBody"></tbody>
+                </table>
+            </div>
+
+            <!-- سجل كتب الصادر المحفوظة -->
+            <div class="records-section">
+                <div class="records-header-row">
+                    <h3 class="records-title">سجل كتب الصادر المحفوظة (الأرشيف الأساسي)</h3>
+                    <button type="button" class="btn-dispatches-log" onclick="openInternalDispatchScreen()">
+                        <i class="fa-solid fa-share-from-square"></i> فتح شاشة الإرسال الداخلي
+                    </button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>رقم الصادر</th>
+                            <th>التصنيف</th>
+                            <th>تاريخ ووقت الصادر</th>
+                            <th>الجهة الصادر إليها</th>
+                            <th>الإرسال الداخلي</th>
+                            <th>الموضوع</th>
+                            <th>الحالة</th>
+                            <th class="th-actions">إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="saderTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- لوحة تحكم مدير النظام -->
+    <div class="cloud-modal-backdrop" id="cloudAdminModal" hidden>
+        <div class="cloud-modal-card">
+            <div class="admin-modal-header">
+                <h3 class="admin-modal-title"><i class="fa-solid fa-user-shield"></i> لوحة تحكم مدير النظام — حسابات وصلاحيات الأقسام</h3>
+                <button type="button" class="admin-close-btn" onclick="closeCloudAdminModal()">
+                    <i class="fa-solid fa-xmark"></i> إغلاق
+                </button>
+            </div>
+
+            <h4 class="admin-section-heading dept-heading"><i class="fa-solid fa-building-user"></i> يوزر نيم وباسوورد وصلاحيات كل قسم داخلي (معزول عن الأرشيف الأساسي):</h4>
+            <div id="deptAccountsAdminBox"></div>
+
+            <hr class="admin-divider">
+            <h4 class="admin-section-heading main-heading"><i class="fa-solid fa-users-gear"></i> حسابات وصلاحيات الصادر الأساسي:</h4>
+            <div id="cloudUsersPermissionsBox"></div>
+
+            <hr class="admin-divider">
+            <h4 class="admin-section-heading"><i class="fa-solid fa-clock-rotate-left"></i> سجل الحركات:</h4>
+            <div id="cloudAuditLogsBox" class="admin-logs-box"></div>
+        </div>
+    </div>
+
+    <!-- مكتبة Supabase ثم تهيئة العميل ثم منطق الصادر -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/sader.js?v=10"></script>
+</body>
+</html>
